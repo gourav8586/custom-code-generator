@@ -17,32 +17,38 @@
     }
 
     .container {
-      background: rgba(255, 255, 255, 0.1);
-      padding: 20px 30px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 25px 30px;
       border-radius: 16px;
       text-align: center;
       width: 100%;
-      max-width: 400px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(10px);
+      max-width: 420px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(12px);
     }
 
     h2 {
-      margin-bottom: 15px;
-      font-size: 1.5rem;
+      margin-bottom: 20px;
+      font-size: 1.6rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .input-group {
-      margin-bottom: 15px;
+      margin-bottom: 18px;
     }
 
     input {
-      padding: 10px;
-      border-radius: 8px;
+      padding: 12px;
+      border-radius: 10px;
       border: none;
       outline: none;
       width: 100%;
       font-size: 1rem;
+      text-align: center;
     }
 
     button {
@@ -53,31 +59,42 @@
       border-radius: 10px;
       font-size: 1rem;
       cursor: pointer;
-      transition: 0.3s;
+      transition: all 0.3s;
       width: 100%;
+      margin-top: 10px;
     }
 
     button:hover {
       background: #e68900;
+      transform: scale(1.03);
     }
 
     .output-box {
       margin-top: 20px;
       font-size: 1.3rem;
       font-weight: bold;
-      padding: 10px;
+      padding: 8px;
       background: rgba(255, 255, 255, 0.2);
-      border-radius: 8px;
+      border-radius: 10px;
       word-wrap: break-word;
+      min-height: 20px;
+    }
+
+    .copy-status {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #00e676;
+      display: none;
     }
 
     @media (max-width: 480px) {
       .container {
-        padding: 15px 20px;
+        padding: 18px 22px;
       }
 
       h2 {
-        font-size: 1.2rem;
+        font-size: 1.3rem;
       }
 
       button {
@@ -97,22 +114,21 @@
     <button onclick="showCode()">Generate Code</button>
 
     <div id="output" class="output-box"></div>
+    <button onclick="copyCode()">📋 Copy Code</button>
+    <div id="copyStatus" class="copy-status">✅ Copied!</div>
   </div>
 
   <script>
     function generateCustomCode(length = 10, prefix = "8P5") {
-      let code = prefix; // fixed start
+      let code = prefix;
       const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-      // start alternating after prefix
       let remaining = length - prefix.length;
 
       for (let i = 0; i < remaining; i++) {
         if (i % 2 === 0) {
-          // even → letter
           code += letters[Math.floor(Math.random() * letters.length)];
         } else {
-          // odd → digit
           code += Math.floor(Math.random() * 10);
         }
       }
@@ -122,8 +138,22 @@
     function showCode() {
       const inputLength = document.getElementById("codeLength").value;
       const length = inputLength ? parseInt(inputLength) : 10;
-      const generated = generateCustomCode(length, "8P5"); // fixed prefix
+      const generated = generateCustomCode(length, "8P5");
       document.getElementById("output").textContent = generated;
+      document.getElementById("copyStatus").style.display = "none";
+    }
+
+    function copyCode() {
+      const text = document.getElementById("output").textContent;
+      if (!text) return;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const status = document.getElementById("copyStatus");
+        status.style.display = "block";
+        setTimeout(() => {
+          status.style.display = "none";
+        }, 2000);
+      });
     }
   </script>
 </body>
