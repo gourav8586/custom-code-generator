@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Code Generator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px 30px;
+      border-radius: 16px;
+      text-align: center;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #ff9800;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #e68900;
+    }
+
+    .output-box {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      word-wrap: break-word;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 15px 20px;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+      }
+
+      button {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔑 Custom Code Generator</h2>
+
+    <div class="input-group">
+      <input type="number" id="codeLength" placeholder="Enter total code length (default 10)">
+    </div>
+
+    <button onclick="showCode()">Generate Code</button>
+
+    <div id="output" class="output-box"></div>
+  </div>
+
+  <script>
+    function generateCustomCode(length = 10, prefix = "8P5") {
+      let code = prefix; // fixed start
+      const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+      // start alternating after prefix
+      let remaining = length - prefix.length;
+
+      for (let i = 0; i < remaining; i++) {
+        if (i % 2 === 0) {
+          // even → letter
+          code += letters[Math.floor(Math.random() * letters.length)];
+        } else {
+          // odd → digit
+          code += Math.floor(Math.random() * 10);
+        }
+      }
+      return code;
+    }
+
+    function showCode() {
+      const inputLength = document.getElementById("codeLength").value;
+      const length = inputLength ? parseInt(inputLength) : 10;
+      const generated = generateCustomCode(length, "8P5"); // fixed prefix
+      document.getElementById("output").textContent = generated;
+    }
+  </script>
+</body>
+</html>
